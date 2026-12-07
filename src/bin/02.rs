@@ -72,16 +72,15 @@ impl Color {
     }
 }
 
-fn parse_input(input: &str) -> Vec<Color> {
-    input
+fn parse_input(input: &str) -> Result<Vec<Color>, ColorError> {
+    input.trim()
         .chars()
-        .filter(|c| !c.is_whitespace())
-        .filter_map(|c| Color::try_from(c).map_err(|e| eprint!("{e}")).ok())
-        .collect()
+        .map(Color::try_from)
+        .collect::<Result<Vec<_>, _>>()
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
-    let program = parse_input(input);
+    let program = parse_input(input).ok()?;
     let mut current = Red;
     let mut out = 0;
     for col in program {
@@ -94,7 +93,7 @@ pub fn part_one(input: &str) -> Option<u64> {
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    let program = parse_input(input);
+    let program = parse_input(input).ok()?;
     let prog_counts = count_occurrences(program);
     // look for the next color greedily
     let col_order = [Red, Violet, Blue, Green, Yellow, Orange];

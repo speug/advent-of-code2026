@@ -3,18 +3,13 @@ use advent_of_code::count_occurrences;
 advent_of_code::solution!(1);
 
 fn parse_input(input: &str) -> Vec<u64> {
-    let mut ids = Vec::new();
-    for s in input.lines() {
-        let id: u64 = s.parse().expect("Not a number!");
-        ids.push(id);
-    }
-    ids
+    input.lines().map(|l| l.parse().expect("Not a number!")).collect()
 }
 
 fn counts_sorted(ids: Vec<u64>) -> Vec<(u64, u64)> {
     let id_counts = count_occurrences(ids);
     let mut count_vec: Vec<_> = id_counts.into_iter().collect();
-    count_vec.sort_by(|a, b| b.1.cmp(&a.1));
+    count_vec.sort_by_key(|a| std::cmp::Reverse(a.1));
     count_vec
 }
 
