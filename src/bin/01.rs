@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use advent_of_code::count_occurrences;
 
 advent_of_code::solution!(1);
 
@@ -11,12 +11,8 @@ fn parse_input(input: &str) -> Vec<u64> {
     ids
 }
 
-fn counts_sorted(ids: Vec<u64>) -> Vec<(u64, i64)> {
-    let mut id_counts = HashMap::new();
-    for id in ids {
-        let count = id_counts.entry(id).or_insert(0);
-        *count += 1;
-    }
+fn counts_sorted(ids: Vec<u64>) -> Vec<(u64, u64)> {
+    let id_counts = count_occurrences(ids);
     let mut count_vec: Vec<_> = id_counts.into_iter().collect();
     count_vec.sort_by(|a, b| b.1.cmp(&a.1));
     count_vec
@@ -25,17 +21,13 @@ fn counts_sorted(ids: Vec<u64>) -> Vec<(u64, i64)> {
 pub fn part_one(input: &str) -> Option<u64> {
     let ids = parse_input(input);
     let count_vec = counts_sorted(ids);
-    Some(
-        count_vec.iter().take(3).map(|x| x.0).product()
-    )
+    Some(count_vec.iter().take(3).map(|x| x.0).product())
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
     let ids = parse_input(input);
     let count_vec = counts_sorted(ids);
-    Some(
-        count_vec.iter().rev().take(3).map(|x| x.0).product()
-    )
+    Some(count_vec.iter().rev().take(3).map(|x| x.0).product())
 }
 
 #[cfg(test)]
