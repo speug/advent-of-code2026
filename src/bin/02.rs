@@ -54,7 +54,11 @@ impl TryFrom<char> for Color {
     }
 }
 
-impl Waypoint
+impl Waypoint {
+    pub fn distance_to(&self, c: Color) {
+
+    }
+}
 
 pub fn part_one(input: &str) -> Option<u64> {
     None
