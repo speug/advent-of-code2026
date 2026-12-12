@@ -73,7 +73,8 @@ impl Color {
 }
 
 fn parse_input(input: &str) -> Result<Vec<Color>, ColorError> {
-    input.trim()
+    input
+        .trim()
         .chars()
         .map(Color::try_from)
         .collect::<Result<Vec<_>, _>>()

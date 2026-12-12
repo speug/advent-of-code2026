@@ -3,7 +3,10 @@ use advent_of_code::count_occurrences;
 advent_of_code::solution!(1);
 
 fn parse_input(input: &str) -> Vec<u64> {
-    input.lines().map(|l| l.parse().expect("Not a number!")).collect()
+    input
+        .lines()
+        .map(|l| l.parse().expect("Not a number!"))
+        .collect()
 }
 
 fn counts_sorted(ids: Vec<u64>) -> Vec<(u64, u64)> {
